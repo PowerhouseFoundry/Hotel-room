@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedar Court Training Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="brand-wrap">
+      <img src="images/logo.svg" alt="Cedar Court Hotels Yorkshire" class="logo" />
+    </div>
+    <button class="header-menu" type="button">Menu</button>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <template id="home-template">
+    <section class="home-hero">
+      <div class="hero-image-panel">
+        <div class="hero-overlay">
+          
+          <h1>Book your stay</h1>
+          <p>Search by place, date and number of guests.</p>
+        </div>
+      </div>
+      <form class="search-box" id="searchForm" novalidate>
+        <h2>Find a room</h2>
+        <label><span>Where would you like to stay?</span>
+          <select id="hotel" required>
+            <option value="Huddersfield">Huddersfield</option>
+            <option value="Farsley">Farsley</option>
+            <option value="Bradford">Bradford</option>
+            <option value="Harrogate">Harrogate</option>
+            <option value="Wakefield">Wakefield</option>
+          </select>
+        </label>
+        <label><span>Check in</span><input id="dateIn" type="date" required /></label>
+        <div class="field-grid">
+          <label><span>Nights</span><select id="nights"><option value="1">1 night</option><option value="2">2 nights</option><option value="3">3 nights</option><option value="4">4 nights</option><option value="5">5 nights</option><option value="6">6 nights</option><option value="7">7 nights</option></select></label>
+          <label><span>Adults</span><select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label><span>Children</span><select id="children"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
+        </div>
+        <p class="form-error" id="homeError"></p>
+        <button class="btn btn-primary" type="submit">Check availability</button>
+      </form>
+    </section>
+  </template>
+
+  <template id="rooms-template">
+    <section class="booking-page">
+      <div class="journey-bar"><span class="active">1 Rooms</span><span>2 Enhancements</span><span>3 Checkout</span><span>4 Confirmed</span></div>
+      <div class="page-title-row">
+        <button class="back-link" data-route="home">‹ Back</button>
+        <div><p class="small-caps">Choose your room</p><h1>Available rooms</h1></div>
+      </div>
+      <div class="search-summary" id="roomSummary"></div>
+      <article class="room-card">
+        <img src="images/classic-double-room.png" alt="Classic Double room" />
+        <div class="room-main">
+          <p class="available-tag">Available</p>
+          <h2>Classic Double</h2>
+          <p class="room-desc">A comfortable Classic Double room for up to 2 guests. Ideal for a short business trip, training stay or relaxed overnight visit.</p>
+          <div class="facility-list"><span>Double bed</span><span>Free Wi-Fi</span><span>En-suite bathroom</span><span>Tea & coffee</span></div>
+          <button class="room-details-link" id="roomDetailsToggle" type="button" aria-expanded="false">Room details</button>
+          <div class="room-details-panel hidden" id="roomDetailsPanel">
+            <div class="details-heading-row"><h3>Classic Double</h3><span>Room details</span></div>
+            <div class="details-grid">
+              <div><strong>Guests</strong><p>Maximum 2 guests</p></div>
+              <div><strong>Bed</strong><p>1 double bed</p></div>
+              <div><strong>Room facilities</strong><p>Free Wi-Fi, flat screen TV, work desk, tea and coffee facilities, iron and ironing board, hairdryer and telephone.</p></div>
+              <div><strong>Bathroom</strong><p>Private en-suite bathroom with shower, towels and toiletries.</p></div>
+              <div><strong>Check-in / check-out</strong><p>Check-in from 2:00pm. Check-out by 11:00am.</p></div>
+              <div><strong>Rate information</strong><p>Best flexible rate. Room only unless breakfast or other options are added on the next page.</p></div>
+            </div>
+          </div>
+        </div>
+        <aside class="rate-panel">
+          <p>Best flexible rate</p>
+          <strong id="roomPrice">£89.00</strong>
+          <small>Includes VAT. Price updates by nights.</small>
+          <button class="btn btn-primary" id="selectRoomBtn">Select room</button>
+        </aside>
+      </article>
+    </section>
+    <div class="sticky-choice hidden" id="roomChoiceBar">
+      <div><strong>Classic Double selected</strong><span id="choicePrice">£89.00 total</span></div>
+      <div class="sticky-buttons"><button class="btn btn-outline" id="addOptionsBtn">Add options</button><button class="btn btn-primary" id="goCheckoutBtn">Go to checkout</button></div>
+    </div>
+  </template>
+
+  <template id="enhancements-template">
+    <section class="booking-page">
+      <div class="journey-bar"><span>1 Rooms</span><span class="active">2 Enhancements</span><span>3 Checkout</span><span>4 Confirmed</span></div>
+      <div class="page-title-row"><button class="back-link" data-route="rooms">‹ Back</button><div><p class="small-caps">Optional extras</p><h1>Enhance your stay</h1></div></div>
+      <div class="search-summary" id="enhancementSummary"></div>
+      <p class="notice">Select any extras you would like to add. Breakfast is calculated from the number of guests staying in the room.</p>
+      <div class="enhancement-grid" id="enhancementGrid"></div>
+      <div class="checkout-actions"><button class="btn btn-outline" id="skipOptionsBtn">No extras, go to checkout</button><button class="btn btn-primary" id="saveOptionsBtn">Continue to checkout</button></div>
+    </section>
+  </template>
+
+  <template id="checkout-template">
+    <section class="booking-page checkout-layout">
+      <div>
+        <div class="journey-bar"><span>1 Rooms</span><span>2 Enhancements</span><span class="active">3 Checkout</span><span>4 Confirmed</span></div>
+        <div class="page-title-row"><button class="back-link" data-route="enhancements">‹ Back</button><div><p class="small-caps">Secure checkout</p><h1>Complete your booking</h1></div></div>
+        <p class="required-note"><span class="star">*</span> Required information</p>
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <section class="form-section"><h2>Guest details</h2><div class="form-grid two">
+            <label><span>Title <b>*</b></span><select id="title" required><option value="">Please select</option><option>Mr</option><option>Mrs</option><option>Miss</option><option>Ms</option><option>Mx</option></select></label>
+            <label><span>First name <b>*</b></span><input id="firstName" required autocomplete="given-name"></label>
+            <label><span>Last name <b>*</b></span><input id="lastName" required autocomplete="family-name"></label>
+            <label><span>Telephone <b>*</b></span><input id="phone" required inputmode="numeric" autocomplete="tel" placeholder="10 or 11 digits"></label>
+            <label><span>Email address <b>*</b></span><input id="email" required type="email" autocomplete="email"></label>
+            <label><span>Confirm email address <b>*</b></span><input id="emailConfirm" required type="email" autocomplete="email"></label>
+          </div></section>
+          <section class="form-section"><h2>Address</h2><div class="form-grid two">
+            <label class="wide"><span>Address line 1 <b>*</b></span><input id="address1" required autocomplete="address-line1"></label>
+            <label class="wide"><span>Address line 2</span><input id="address2" autocomplete="address-line2"></label>
+            <label><span>Town / City <b>*</b></span><input id="city" required autocomplete="address-level2"></label>
+            <label><span>Postcode <b>*</b></span><input id="postcode" required autocomplete="postal-code"></label>
+            <label><span>Country <b>*</b></span><select id="country" required><option>United Kingdom</option><option>Ireland</option><option>France</option><option>Germany</option><option>Spain</option><option>United States</option></select></label>
+          </div></section>
+          <section class="form-section"><h2>Stay information</h2><div class="form-grid two">
+            <label><span>Estimated arrival time</span><select id="arrival"><option>Not sure</option><option>Before 12:00</option><option>12:00 - 15:00</option><option>15:00 - 18:00</option><option>18:00 - 21:00</option><option>After 21:00</option></select></label>
+            <label class="wide"><span>Special requests</span><textarea id="requests" rows="4" placeholder="Optional message for the hotel"></textarea></label>
+          </div></section>
+          <section class="form-section payment-section"><h2>Payment details</h2><div class="form-grid two">
+            <label><span>Card type <b>*</b></span><select id="cardType" required><option value="">Please select</option><option>Visa</option><option>Mastercard</option><option>American Express</option></select></label>
+            <label><span>Name on card <b>*</b></span><input id="cardName" required autocomplete="off"></label>
+            <label class="wide"><span>Card number <b>*</b></span><input id="cardNumber" required inputmode="numeric" autocomplete="off" placeholder="16 digits" maxlength="19"></label>
+            <label><span>Expiry month <b>*</b></span><select id="expiryMonth" required><option value="">MM</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option></select></label>
+            <label><span>Expiry year <b>*</b></span><select id="expiryYear" required></select></label>
+            <label><span>Security code <b>*</b></span><input id="cvc" required inputmode="numeric" autocomplete="off" maxlength="4" placeholder="3 digits"></label>
+          </div></section>
+          <section class="form-section"><label class="terms-line"><input id="terms" type="checkbox" required><span>I confirm the booking details are correct and I agree to the booking terms. <b>*</b></span></label></section>
+          <div class="error-list" id="checkoutErrors"></div>
+          <button class="btn btn-primary btn-large" type="submit">Book now</button>
+        </form>
+      </div>
+      <aside class="booking-summary" id="checkoutSummary"></aside>
+    </section>
+  </template>
+
+  <template id="processing-template"><section class="processing-card"><div class="spinner"></div><h1>Please wait</h1><p>We are processing your payment</p></section></template>
+  <template id="confirmation-template"><section class="booking-page confirmation"><p class="available-tag">Booking confirmed</p><h1>Your booking is confirmed</h1><p>Show this confirmation to your teacher or trainer.</p><div class="confirmation-box" id="confirmationDetails"></div><button class="btn btn-primary" id="newBookingBtn">Make another booking</button></section></template>
+  <footer class="training-footer">Classroom training website. Not connected to Cedar Court Hotels. No real payment is taken.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
